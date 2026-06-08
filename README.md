@@ -1,83 +1,83 @@
 # Long Task Governance Skill
 
-A platform-neutral agent skill for long-running software work.
+A platform-neutral Agent Skill for software work that spans multiple sessions or needs durable handoff state.
 
-It helps coding agents preserve task state across long sessions, context limits, requirement changes, and resumable implementation work.
+It helps an agent preserve intent, progress, requirement decisions, repository context, verification evidence, and an exact next action without relying only on conversation history.
 
-## What It Does
+## Governance Levels
 
-For each long-running task, the agent creates and maintains task-state files under:
+- **Lite:** one `TASK.md` for limited work that may need a single resume.
+- **Standard:** `PLAN.md`, `STATE.md`, and `LOG.md` for normal multi-session work.
+- **Strict:** separate plan, status, TODO, change-history, and optional rule files when coordination or audit risk justifies them.
 
-```txt
-docs/tasks/<task-name>/
-```
-
-Required files:
-
-- `PLAN.md`: stable task plan
-- `STATUS.md`: current progress and next step
-- `TODO.md`: executable checklist
-- `CHANGES.md`: requirement change history
-- `RULES.md`: task-local operating rules
-
-The skill is designed to work with Claude Code, Codex, Cursor, OpenCode, and other agents that support `SKILL.md`-style skills or reusable agent instructions.
+Existing task layouts remain valid and should not be migrated without a clear benefit.
 
 ## Install
 
-### Claude Code
+Copy `skills/long-task-governance/` into a skill discovery directory.
 
-Copy the skill folder:
+### Codex
+
+User scope:
 
 ```txt
-skills/long-task-governance/
+$HOME/.agents/skills/long-task-governance/
 ```
 
-to:
+Repository scope:
+
+```txt
+$REPO_ROOT/.agents/skills/long-task-governance/
+```
+
+Codex detects skill changes automatically. Restart Codex if an update does not appear.
+
+### Claude Code
 
 ```txt
 ~/.claude/skills/long-task-governance/
 ```
 
-### Codex
+### Other Agents
 
-Copy the skill folder:
-
-```txt
-skills/long-task-governance/
-```
-
-to your Codex skills directory, commonly:
-
-```txt
-~/.codex/skills/long-task-governance/
-```
-
-or the skills directory configured by your Codex environment.
+Use the platform's directory for `SKILL.md`-compatible Agent Skills or reusable instructions.
 
 ## Trigger Examples
 
 ```txt
-Use long-task-governance. This is a long-running project.
+Use long-task-governance. This implementation will span several sessions.
 ```
 
 ```txt
-This task may span multiple sessions and requirements may change.
+This refactor may exceed one context window. Keep durable handoff state.
 ```
 
 ```txt
-这是一个长任务项目，使用 long-task-governance。
+这是一个跨多轮会话的长任务，使用 long-task-governance。
 ```
 
-```txt
-这个任务会持续很多天，先建立任务状态文件。
+The skill should not trigger for ordinary focused fixes or explanations expected to finish in one session unless explicitly requested.
+
+## Key Behavior
+
+On resume, the agent compares recorded state with the actual repository, branch, revision, working-tree changes, artifacts, and verification evidence. Repository reality takes precedence over stale documentation.
+
+Requirement changes are recorded as `pending`, `accepted`, or `rejected`, so suggestions do not silently become committed scope.
+
+## Contents
+
+- `skills/long-task-governance/SKILL.md`: core workflow.
+- `skills/long-task-governance/references/templates.md`: Lite, Standard, and Strict state templates.
+- `skills/long-task-governance/references/evaluations.md`: trigger and recovery scenarios.
+- `skills/long-task-governance/agents/openai.yaml`: optional Codex UI metadata.
+- `examples/sample-task/`: a Strict-layout compatibility example.
+
+## Precedence
+
+Task-local state and rules never override user instructions, platform instructions, or repository-level files such as `AGENTS.md` and `CLAUDE.md`.
+
+## Validate
+
+```powershell
+python tests/validate_skill.py
 ```
-
-## Platform Notes
-
-This skill uses task-local `RULES.md` for portability. It does not assume that every platform automatically loads this file.
-
-Repository-level instructions such as `AGENTS.md`, `CLAUDE.md`, or equivalent platform files remain higher-priority. `RULES.md` may add task-specific constraints, but must not override repository-level rules.
-
-## Examples
-
-See `examples/sample-task/` for a minimal example of the five task-state files.

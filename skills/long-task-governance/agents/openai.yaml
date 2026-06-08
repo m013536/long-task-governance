@@ -1,0 +1,7 @@
+interface:
+  display_name: "Long Task Governance"
+  short_description: "Keep multi-session software work resumable"
+  default_prompt: "Use $long-task-governance to establish durable state for this multi-session software task."
+
+policy:
+  allow_implicit_invocation: true

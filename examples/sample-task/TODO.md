@@ -11,5 +11,6 @@
 ## Execution
 
 - [ ] Replace sample content with real task details.
-- [ ] Execute one TODO at a time.
+- [ ] Reconcile the recorded state with the active repository.
+- [ ] Execute one verifiable TODO at a time.
 - [ ] Update `STATUS.md` after meaningful progress.

@@ -19,6 +19,7 @@ Deliver a resumable long-running task with clear state, progress, change history
 
 - Task-local rules must not override repository-level instructions.
 - Plans created by other workflows must be synchronized into task files.
+- Recorded state must be reconciled with repository reality before resumed work continues.
 
 ## Milestones
 
@@ -31,10 +32,12 @@ Deliver a resumable long-running task with clear state, progress, change history
 
 - `PLAN.md`, `STATUS.md`, `TODO.md`, `CHANGES.md`, and `RULES.md` exist.
 - `STATUS.md` contains a concrete next step.
+- `STATUS.md` records the repository snapshot and last verification.
 - `TODO.md` reflects remaining work.
-- Requirement changes are recorded in `CHANGES.md`.
+- Requirement decisions are recorded as pending, accepted, or rejected in `CHANGES.md`.
 
 ## Risks
 
 - A plan may exist only in conversation and become stale.
 - Requirement changes may not be synchronized into task files.
+- Checked work may disagree with the active branch, worktree, or actual artifacts.

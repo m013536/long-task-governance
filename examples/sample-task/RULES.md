@@ -3,6 +3,7 @@
 ## Work Rules
 
 - Read all task-state files before resuming work.
+- Reconcile recorded state with repository reality before continuing.
 - Keep plans created by other workflows synchronized into task files.
 
 ## Coding Rules
@@ -11,6 +12,7 @@
 
 ## Verification Rules
 
+- Persist verification time, revision, checks, result, and known failures in `STATUS.md`.
 - Record verification performed in the final response.
 - If verification is not run, explain why.
 
@@ -21,5 +23,5 @@
 
 ## Handoff Rules
 
-- Before stopping, update `STATUS.md` with a concrete next step.
+- Before stopping, update `STATUS.md` with an exact next action.
 - Ensure `TODO.md` reflects completed and remaining work.

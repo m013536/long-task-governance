@@ -15,7 +15,7 @@
 **Files:**
 - Create: `tests/validate_skill.py`
 
-- [ ] **Step 1: Write a validator for the intended structure**
+- [x] **Step 1: Write a validator for the intended structure**
 
 The validator must check:
 
@@ -25,7 +25,7 @@ The validator must check:
 - `references/templates.md`, `references/evaluations.md`, and `agents/openai.yaml` exist
 - README documents current Codex `.agents/skills` locations
 
-- [ ] **Step 2: Run the validator against the current skill**
+- [x] **Step 2: Run the validator against the current skill**
 
 Run:
 
@@ -35,7 +35,7 @@ python tests/validate_skill.py
 
 Expected: FAIL with missing governance levels, reconciliation fields, references, metadata, and current Codex installation paths.
 
-- [ ] **Step 3: Commit the failing validator**
+- [x] **Step 3: Commit the failing validator**
 
 ```powershell
 git add tests/validate_skill.py
@@ -47,23 +47,23 @@ git commit -m "test: define optimized skill requirements"
 **Files:**
 - Modify: `skills/long-task-governance/SKILL.md`
 
-- [ ] **Step 1: Tighten frontmatter**
+- [x] **Step 1: Tighten frontmatter**
 
 Use a concise trigger-only description that covers multi-session work, durable handoff, context loss, and requirement-change risk while excluding work expected to finish in one focused session.
 
-- [ ] **Step 2: Replace the fixed five-file requirement**
+- [x] **Step 2: Replace the fixed five-file requirement**
 
 Add Lite, Standard, and Strict governance levels. Require the smallest sufficient level and preserve established task layouts.
 
-- [ ] **Step 3: Add resume reconciliation**
+- [x] **Step 3: Add resume reconciliation**
 
 Require comparison of recorded state with repository, worktree, branch, HEAD, dirty changes, relevant artifacts, and last verification when available. Repository reality wins over stale documentation.
 
-- [ ] **Step 4: Add durable verification and requirement decisions**
+- [x] **Step 4: Add durable verification and requirement decisions**
 
 Persist timestamp, revision, checks, result, known failures, and skipped checks. Mark requirement changes as pending, accepted, or rejected.
 
-- [ ] **Step 5: Remove duplicate instructions**
+- [x] **Step 5: Remove duplicate instructions**
 
 Keep the core workflow under roughly 1,000 words and link detailed templates and evaluations instead of repeating field lists.
 
@@ -73,11 +73,11 @@ Keep the core workflow under roughly 1,000 words and link detailed templates and
 - Create: `skills/long-task-governance/references/templates.md`
 - Create: `skills/long-task-governance/references/evaluations.md`
 
-- [ ] **Step 1: Add state templates**
+- [x] **Step 1: Add state templates**
 
 Provide concrete Lite, Standard, and Strict templates. Include repository snapshot, last verification, exact next action, and requirement decision status.
 
-- [ ] **Step 2: Add evaluation scenarios**
+- [x] **Step 2: Add evaluation scenarios**
 
 Document positive triggers, negative triggers, stale-state recovery, dirty-worktree recovery, branch mismatch, failed verification, and pending requirement-change scenarios with expected behavior.
 
@@ -92,15 +92,15 @@ Document positive triggers, negative triggers, stale-state recovery, dirty-workt
 - Modify: `examples/sample-task/CHANGES.md`
 - Modify: `examples/sample-task/RULES.md`
 
-- [ ] **Step 1: Generate Codex metadata**
+- [x] **Step 1: Generate Codex metadata**
 
 Add display name, concise description, a default prompt explicitly naming `$long-task-governance`, and implicit invocation policy.
 
-- [ ] **Step 2: Correct installation guidance**
+- [x] **Step 2: Correct installation guidance**
 
 Document Codex user scope at `$HOME/.agents/skills/` and repository scope at `$REPO_ROOT/.agents/skills/`. Keep platform-neutral and Claude Code guidance.
 
-- [ ] **Step 3: Update the sample**
+- [x] **Step 3: Update the sample**
 
 Show compatibility with the Strict layout while adding repository snapshot, last verification, exact next action, and accepted requirement-change status.
 
@@ -109,7 +109,7 @@ Show compatibility with the Strict layout while adding repository snapshot, last
 **Files:**
 - Modify as needed based on validation findings.
 
-- [ ] **Step 1: Run deterministic validation**
+- [x] **Step 1: Run deterministic validation**
 
 ```powershell
 python tests/validate_skill.py
@@ -117,7 +117,7 @@ python tests/validate_skill.py
 
 Expected: PASS.
 
-- [ ] **Step 2: Run the official skill validator**
+- [x] **Step 2: Run the official skill validator**
 
 ```powershell
 python C:\Users\Administrator\.codex\skills\.system\skill-creator\scripts\quick_validate.py skills\long-task-governance
@@ -125,7 +125,7 @@ python C:\Users\Administrator\.codex\skills\.system\skill-creator\scripts\quick_
 
 Expected: valid skill output.
 
-- [ ] **Step 3: Check formatting and size**
+- [x] **Step 3: Check formatting and size**
 
 ```powershell
 git diff --check
@@ -134,11 +134,11 @@ python -c "from pathlib import Path; print(len(Path('skills/long-task-governance
 
 Expected: no whitespace errors and a concise core skill.
 
-- [ ] **Step 4: Review the complete diff**
+- [x] **Step 4: Review the complete diff**
 
 Confirm the implementation matches the design, contains no placeholders, preserves platform neutrality, and does not force migration of existing task layouts.
 
-- [ ] **Step 5: Commit the implementation**
+- [x] **Step 5: Commit the implementation**
 
 ```powershell
 git add README.md skills examples tests docs/superpowers/plans
